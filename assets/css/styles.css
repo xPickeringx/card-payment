@@ -1,9 +1,21 @@
-/* Fondos y tipografía base */
+/* --- Estructura Principal y Fondo --- */
 body {
-    background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    position: relative;
-    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    margin: 0;
+    
+    /* --- NUEVO: Imagen de Fondo --- */
+    background-image: url('../img/fondo.jpg'); 
+    background-size: cover; /* Hace que la imagen cubra toda la pantalla sin dejar bordes blancos */
+    background-position: center; /* Centra la imagen */
+    background-attachment: fixed; /* La imagen se queda quieta aunque hagas scroll */
+    background-repeat: no-repeat; /* Evita que la imagen se repita como mosaico */
+    
+    /* Color de respaldo por si la imagen tarda en cargar */
+    background-color: #f0f2f5; 
+    
+    font-family: Arial, sans-serif; /* Aseguramos la fuente base */
 }
 
 /* Formas de fondo para destacar el efecto cristal */
@@ -111,7 +123,7 @@ body {
 
 .card-label {
     font-size: 0.65rem;
-    color: #6c757d;
+    color: #ffffff;
     font-weight: bold;
 }
 
@@ -165,15 +177,34 @@ body {
     border-color: #6f42c1;
 }
 
+/* --- Estilo difuminado y moderno para el botón --- */
 .btn-pay {
-    background-color: #6f42c1;
-    border: none;
-    transition: all 0.3s ease;
+    /* Gradiente semi-transparente de morado a azul (difuminado) */
+    background: linear-gradient(135deg, rgba(111, 66, 193, 0.7), rgba(13, 110, 253, 0.7));
+    
+    /* Efecto cristal interno */
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    
+    /* Borde sutil transparente */
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #ffffff;
+    font-weight: 700;
+    letter-spacing: 1px;
+    
+    /* Sombra exterior difuminada (efecto resplandor) */
+    box-shadow: 0 4px 15px rgba(111, 66, 193, 0.3);
+    transition: all 0.4s ease;
 }
+
 .btn-pay:hover {
-    background-color: #59339d;
-    transform: translateY(-2px);
-    box-shadow: 0 5px 15px rgba(111, 66, 193, 0.4);
+    /* Se vuelve un poco más sólido y brillante al pasar el mouse */
+    background: linear-gradient(135deg, rgba(111, 66, 193, 0.9), rgba(13, 110, 253, 0.9));
+    transform: translateY(-3px);
+    
+    /* El difuminado exterior se hace más grande e intenso */
+    box-shadow: 0 10px 25px rgba(111, 66, 193, 0.6);
+    border-color: rgba(255, 255, 255, 0.6);
 }
 
 /* --- NUEVO: Temas Dinámicos de la Tarjeta --- */
@@ -224,17 +255,6 @@ body {
     align-items: center;
 }
 
-/* --- NUEVO: Layout Principal, Navbar y Footer --- */
-
-/* Aseguramos que el body ocupe toda la pantalla y distribuya los elementos */
-body {
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh;
-    margin: 0;
-    /* (Mantén las reglas de background que ya tenías aquí) */
-}
-
 /* El main toma todo el espacio sobrante, empujando el footer hacia abajo */
 .main-content {
     flex: 1;
@@ -249,8 +269,9 @@ body {
     background: rgba(255, 255, 255, 0.15); /* Ajusta la opacidad según tu fondo */
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
-    color: #333; /* Cambia a #fff si tu fondo principal es muy oscuro */
+    color: #ffffff; /* Cambia a #fff si tu fondo principal es muy oscuro */
 }
+
 
 /* --- Navbar --- */
 .navbar {
@@ -266,10 +287,11 @@ body {
     font-size: 1.5rem;
     font-weight: 800;
     font-family: Arial, sans-serif;
+    color: #ffffff;
 }
 
 .nav-brand span {
-    color: #6c5ce7; /* Un toque de color morado/azul para resaltar */
+    color: #ddeb0f; /* Un toque de color morado/azul para resaltar */
 }
 
 .nav-links {
@@ -282,7 +304,7 @@ body {
 
 .nav-links a {
     text-decoration: none;
-    color: inherit;
+    color: #ffffff;
     font-weight: 600;
     transition: opacity 0.3s ease;
 }
@@ -292,14 +314,46 @@ body {
 }
 
 /* --- Footer --- */
+/* Actualiza tu clase footer */
 .footer {
     text-align: center;
     padding: 1.5rem;
     border-top: 1px solid rgba(255, 255, 255, 0.3);
     font-family: Arial, sans-serif;
     font-size: 0.95rem;
+    
+    margin-top: auto; 
+    width: 100%;
+    box-sizing: border-box; 
+    
+    /* --- NUEVO: El candado final para pegarlo abajo --- */
+    margin-bottom: 0 !important; 
+    border-radius: 0; /* Evita que queden huecos en las esquinas inferiores */
 }
 
 .footer p {
     margin: 0;
+    color: #ffffff !important; /* Fuerza el color blanco */
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5); /* Agrega una pequeña sombra oscura por si el fondo de atrás es muy claro en alguna parte */ 
+
+}
+
+/* --- Mejorar la lectura del texto en el formulario (Modificado) --- */
+/* Agregamos h1, h2, h3 y clases comunes para atrapar el título sí o sí */
+.main-content h1,
+.main-content h2, 
+.main-content h3,
+.form-main-title,
+.main-content label,
+.form-label {
+    color: #ffffff !important; /* Fuerza el color blanco contra cualquier librería */
+    font-weight: 700 !important; /* Un poco más de grosor para el título */
+    text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.6); /* Sombra ligeramente más fuerte */
+}
+
+/* Sobreescribimos el h3 y la clase form-title */
+h3.form-title {
+    color: #ffffff !important; 
+    font-weight: 700 !important;
+    text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.6); 
 }
