@@ -223,3 +223,83 @@ body {
     display: flex;
     align-items: center;
 }
+
+/* --- NUEVO: Layout Principal, Navbar y Footer --- */
+
+/* Aseguramos que el body ocupe toda la pantalla y distribuya los elementos */
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    margin: 0;
+    /* (Mantén las reglas de background que ya tenías aquí) */
+}
+
+/* El main toma todo el espacio sobrante, empujando el footer hacia abajo */
+.main-content {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+}
+
+/* Estilo base de cristal para nav y footer */
+.glass-element {
+    background: rgba(255, 255, 255, 0.15); /* Ajusta la opacidad según tu fondo */
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: #333; /* Cambia a #fff si tu fondo principal es muy oscuro */
+}
+
+/* --- Navbar --- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 3rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.nav-brand {
+    font-size: 1.5rem;
+    font-weight: 800;
+    font-family: Arial, sans-serif;
+}
+
+.nav-brand span {
+    color: #6c5ce7; /* Un toque de color morado/azul para resaltar */
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: inherit;
+    font-weight: 600;
+    transition: opacity 0.3s ease;
+}
+
+.nav-links a:hover {
+    opacity: 0.6;
+}
+
+/* --- Footer --- */
+.footer {
+    text-align: center;
+    padding: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+    font-family: Arial, sans-serif;
+    font-size: 0.95rem;
+}
+
+.footer p {
+    margin: 0;
+}

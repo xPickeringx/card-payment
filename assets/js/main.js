@@ -145,11 +145,22 @@ document.addEventListener('DOMContentLoaded', () => {
         e.target.value = formattedStr;
     });
 
-    // Actualizar Nombre
+    // --- Actualizar Nombre (Validación: Solo Letras y Mayúsculas) ---
     cardNameInput.addEventListener('input', (e) => {
-        const name = e.target.value || 'JUAN PÉREZ';
-        cardNameDisplay.textContent = name;
-        signatureDisplay.textContent = name;
+        // 1. Expresión regular: Reemplaza cualquier cosa que NO sea letra (a-z, A-Z)
+        // letras con acentos (áéíóúÁÉÍÓÚ), la letra ñ/Ñ o un espacio (\s)
+        let cleanName = e.target.value.replace(/[^a-zA-ZáéíóúÁÉÍÓÚñÑ\s]/g, '');
+        
+        // 2. Convertir todo a mayúsculas automáticamente
+        cleanName = cleanName.toUpperCase();
+        
+        // 3. Devolver el texto limpio al input del formulario
+        e.target.value = cleanName;
+
+        // 4. Mostrar en la tarjeta visual. Si está vacío, mostrar el texto por defecto.
+        const displayName = cleanName || 'JUAN PÉREZ';
+        cardNameDisplay.textContent = displayName;
+        signatureDisplay.textContent = displayName;
     });
 
     // Actualizar Mes
