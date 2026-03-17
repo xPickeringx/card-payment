@@ -357,3 +357,46 @@ h3.form-title {
     font-weight: 700 !important;
     text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.6); 
 }
+
+/* --- Ajustes Responsivos para Dispositivos Móviles --- */
+@media (max-width: 576px) {
+    /* Ajustamos el tamaño general de la tarjeta */
+    .card-scene {
+        width: 100%; 
+        height: 200px; /* Reducimos la altura proporcionalmente */
+    }
+    
+    /* Damos un poco más de espacio interno reduciendo el padding */
+    .glass-card {
+        padding: 15px 20px; 
+    }
+
+    /* ¡Aquí está la magia! Reducimos el tamaño de los números y su espaciado */
+    .card-number {
+        font-size: 1.25rem; /* Tamaño más pequeño para móviles */
+        letter-spacing: 1px; /* Menos espacio entre los números */
+    }
+
+    /* Ajustamos también los textos inferiores para que no se amontonen */
+    .card-label {
+        font-size: 0.55rem;
+    }
+    
+    .card-value {
+        font-size: 0.75rem;
+    }
+
+    /* Ajuste para la parte trasera (CVV) */
+    .magnetic-stripe {
+        height: 35px;
+        margin-top: 15px;
+    }
+}
+
+/* Ajuste intermedio para pantallas muy, muy pequeñas (como el iPhone SE) */
+@media (max-width: 380px) {
+    .card-number {
+        font-size: 1.1rem;
+        letter-spacing: 0px;
+    }
+}
