@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pago Seguro | Glassmorphism</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+
+    <div class="bg-shape shape-1"></div>
+    <div class="bg-shape shape-2"></div>
+
+    <div class="container min-vh-100 d-flex justify-content-center align-items-center">
+        <div class="glass-container p-4 p-md-5 w-100 shadow-lg">
+            <div class="row align-items-center">
+                
+                <div class="col-lg-6 d-flex justify-content-center mb-5 mb-lg-0">
+                    <div class="card-scene">
+                        <div class="credit-card" id="credit-card">
+                            
+                            <div class="card-face card-front glass-card">
+                                <div class="d-flex justify-content-between align-items-start mb-4">
+                                    <svg width="40" height="30" viewBox="0 0 50 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <rect width="50" height="40" rx="6" fill="#cbd5e1"/>
+                                        <path d="M10 0v40m15-40v40m15-40v40M0 10h50M0 20h50M0 30h50" stroke="#94a3b8" stroke-width="2"/>
+                                    </svg>
+                                    <div class="visa-logo">VISA</div>
+                                </div>
+                                <div class="card-number mb-4" id="card-number-display">1234  5678  9123  4567</div>
+                                <div class="d-flex justify-content-between">
+                                    <div>
+                                        <div class="card-label">CARD HOLDER</div>
+                                        <div class="card-value text-uppercase" id="card-name-display">JUAN PÉREZ</div>
+                                    </div>
+                                    <div class="text-end">
+                                        <div class="card-label">EXPIRES</div>
+                                        <div class="card-value"><span id="exp-month-display">06</span>/<span id="exp-year-display">30</span></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="card-face card-back glass-card">
+                                <div class="magnetic-stripe"></div>
+                                <div class="px-4 mt-4">
+                                    <div class="d-flex justify-content-end mb-1">
+                                        <div class="visa-logo small">VISA</div>
+                                    </div>
+                                    <div class="signature-box d-flex align-items-center">
+                                        <div class="signature-name flex-grow-1 text-uppercase px-2" id="signature-display">JUAN PÉREZ</div>
+                                        <div class="cvv-display px-2" id="cvv-display">123</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <h3 class="mb-4 form-title text-secondary">PAYMENT DETAILS</h3>
+                    <form id="payment-form">
+                        <div class="mb-3">
+                            <label class="form-label text-secondary fw-semibold">Card Number</label>
+                            <input type="text" class="form-control" id="card-number-input" placeholder="1234 5678 9123 4567" maxlength="19">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label text-secondary fw-semibold">Card Holder</label>
+                            <input type="text" class="form-control" id="card-name-input" placeholder="Juan Pérez">
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-8 mb-3">
+                                <label class="form-label text-secondary fw-semibold">Expiration Date</label>
+                                <div class="d-flex gap-2">
+                                    <select class="form-select" id="exp-month-input">
+                                        <option value="" selected disabled>Mes</option>
+                                        </select>
+                                    <select class="form-select" id="exp-year-input">
+                                        <option value="" selected disabled>Año</option>
+                                        </select>
+                                </div>
+                            </div>
+                            <div class="col-sm-4 mb-4">
+                                <label class="form-label text-secondary fw-semibold">CVV</label>
+                                <input type="text" class="form-control" id="cvv-input" placeholder="123" maxlength="6">
+                            </div>
+                        </div>
+                        <button type="button" class="btn btn-pay w-100 text-white fw-bold py-2">Pay Now</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

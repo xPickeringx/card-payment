@@ -1,0 +1,175 @@
+/* Fondos y tipografía base */
+body {
+    background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Formas de fondo para destacar el efecto cristal */
+.bg-shape {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    z-index: -1;
+}
+.shape-1 {
+    width: 300px; height: 300px; background: #6f42c1;
+    top: -50px; left: -50px; opacity: 0.5;
+}
+.shape-2 {
+    width: 400px; height: 400px; background: #0d6efd;
+    bottom: -100px; right: -50px; opacity: 0.4;
+}
+
+/* Contenedor Glassmorphism Principal */
+.glass-container {
+    background: rgba(255, 255, 255, 0.45);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 20px;
+    max-width: 900px;
+}
+
+/* Entorno 3D para la Tarjeta (Ajuste fino de proporciones) */
+.card-scene {
+    perspective: 1000px;
+    width: 420px; 
+    height: 250px; /* Reducimos un poco la altura general */
+    max-width: 100%;
+}
+
+/* --- NUEVO: Flexbox para distribuir el espacio interno --- */
+.card-front {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* Esta es la magia: separa los elementos equitativamente */
+}
+/* Aseguramos que los contenedores internos no tengan márgenes extra que rompan la simetría */
+.card-front > div {
+    margin-bottom: 0 !important; /* Sobrescribe el 'mb-4' de Bootstrap en el HTML original */
+}
+
+.credit-card {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    transform-style: preserve-3d;
+}
+
+/* Clase para girar la tarjeta */
+.credit-card.is-flipped {
+    transform: rotateY(180deg);
+}
+
+/* Caras de la tarjeta */
+.card-face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.glass-card {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    padding: 25px;
+    color: #333;
+}
+
+.card-back {
+    transform: rotateY(180deg);
+    padding: 0; /* Ajuste para la banda magnética */
+}
+
+/* Detalles internos de la tarjeta */
+.visa-logo {
+    background: #4a5568;
+    color: white;
+    font-weight: bold;
+    font-style: italic;
+    padding: 2px 10px;
+    border-radius: 4px;
+    font-size: 1rem;
+}
+.visa-logo.small { font-size: 0.7rem; }
+
+/* Mantenemos el texto en una sola línea */
+.card-number {
+    font-size: 1.6rem;
+    letter-spacing: 2px;
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: bold;
+    white-space: nowrap;
+    text-align: center; /* Centramos los números para mayor armonía visual */
+}
+
+.card-label {
+    font-size: 0.65rem;
+    color: #6c757d;
+    font-weight: bold;
+}
+
+.card-value {
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+/* Parte trasera de la tarjeta */
+.magnetic-stripe {
+    width: 100%;
+    height: 45px;
+    background: #2d3748;
+    margin-top: 25px;
+}
+
+.signature-box {
+    background: #e2e8f0;
+    height: 40px;
+    border-radius: 4px;
+}
+
+.signature-name {
+    color: #718096;
+    font-style: italic;
+    font-size: 0.8rem;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.cvv-display {
+    background: white;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    border-radius: 0 4px 4px 0;
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: bold;
+}
+
+/* Estilos de formulario */
+.form-control, .form-select {
+    background: rgba(255, 255, 255, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+}
+.form-control:focus, .form-select:focus {
+    background: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 0 0 0.25rem rgba(111, 66, 193, 0.25);
+    border-color: #6f42c1;
+}
+
+.btn-pay {
+    background-color: #6f42c1;
+    border: none;
+    transition: all 0.3s ease;
+}
+.btn-pay:hover {
+    background-color: #59339d;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(111, 66, 193, 0.4);
+}
