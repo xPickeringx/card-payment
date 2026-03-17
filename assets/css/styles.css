@@ -142,8 +142,10 @@ body {
     white-space: nowrap;
 }
 
+/* Actualiza esta clase en tu styles.css */
 .cvv-display {
     background: white;
+    color: #333 !important; /* ¡NUEVO! Forzamos el texto oscuro */
     height: 100%;
     display: flex;
     align-items: center;
@@ -172,4 +174,52 @@ body {
     background-color: #59339d;
     transform: translateY(-2px);
     box-shadow: 0 5px 15px rgba(111, 66, 193, 0.4);
+}
+
+/* --- NUEVO: Temas Dinámicos de la Tarjeta --- */
+.glass-card {
+    /* Mantiene tu glassmorphism original, pero añade transición */
+    transition: background 0.5s ease, color 0.5s ease, border-color 0.5s ease;
+}
+
+/* Tema por Defecto (Glassmorphism claro) */
+.bg-default {
+    background: rgba(255, 255, 255, 0.8);
+    color: #333;
+}
+
+/* Tema VISA (Azul profundo) */
+.bg-visa {
+    background: linear-gradient(135deg, #141E30 0%, #243B55 100%);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Tema MasterCard (Gris oscuro/Grafito) */
+.bg-mastercard {
+    background: linear-gradient(135deg, #232526 0%, #414345 100%);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Tema AMEX (Tonos azul/cyan oscuros) */
+.bg-amex {
+    background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Ajuste de los textos pequeños para que se lean bien en fondos oscuros */
+.bg-visa .card-label, 
+.bg-mastercard .card-label, 
+.bg-amex .card-label {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+/* Limpiamos el fondo gris del logo original para que luzcan los SVGs */
+.visa-logo {
+    background: transparent !important;
+    padding: 0 !important;
+    display: flex;
+    align-items: center;
 }

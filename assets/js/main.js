@@ -70,31 +70,60 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // --- 3. Actualización en Tiempo Real de los Datos ---
 
-    // Número de tarjeta, Marca y Espaciado (Visa, MC, Amex)
+    // Referencias a las caras de la tarjeta para cambiarles el fondo
+    const cardFront = document.querySelector('.card-front');
+    const cardBack = document.querySelector('.card-back');
+
+    // Diccionario con los logos reales en formato SVG
+    const cardLogosSVG = {
+        DEFAULT: `<span style="background: #4a5568; color: white; padding: 2px 10px; border-radius: 4px; font-weight: bold; font-style: italic; font-size: 0.9rem;">CARD</span>`,
+        VISA: `<svg width="55" height="18" viewBox="0 0 55 18"><text x="0" y="16" fill="#ffffff" font-family="Arial, sans-serif" font-size="20" font-weight="bold" font-style="italic">VISA</text></svg>`,
+        MASTERCARD: `<svg width="45" height="28" viewBox="0 0 45 28"><circle cx="14" cy="14" r="14" fill="#ea001b" opacity="0.9"/><circle cx="31" cy="14" r="14" fill="#f79e1b" opacity="0.9"/></svg>`,
+        AMEX: `<svg width="55" height="20" viewBox="0 0 55 20"><rect width="55" height="20" rx="3" fill="#2671B9"/><text x="6" y="14" fill="#ffffff" font-family="Arial, sans-serif" font-size="12" font-weight="bold" font-style="italic">AMEX</text></svg>`
+    };
+
+    // Inicializamos las tarjetas con el tema por defecto
+    cardFront.classList.add('bg-default');
+    cardBack.classList.add('bg-default');
+    cardLogos.forEach(logo => logo.innerHTML = cardLogosSVG.DEFAULT);
+
+    // Número de tarjeta, Marca, Logos y Fondos
     cardNumberInput.addEventListener('input', (e) => {
         let val = e.target.value.replace(/\s+/g, '').replace(/[^0-9]/gi, '');
         
-        // Detectar la marca
-        let cardBrand = 'VISA'; // Por defecto
-        if (val.match(/^4/)) {
-            cardBrand = 'VISA';
-        } else if (val.match(/^5[1-5]/) || val.match(/^2[2-7]/)) {
-            cardBrand = 'MASTERCARD';
-        } else if (val.match(/^3[47]/)) {
-            cardBrand = 'AMEX';
+        // 1. Detectar la marca
+        let cardBrand = 'DEFAULT'; 
+        if (val.length > 0) {
+            if (val.match(/^4/)) {
+                cardBrand = 'VISA';
+            } else if (val.match(/^5[1-5]/) || val.match(/^2[2-7]/)) {
+                cardBrand = 'MASTERCARD';
+            } else if (val.match(/^3[47]/)) {
+                cardBrand = 'AMEX';
+            }
         }
 
-        // Actualizar el texto y tamaño de los logos
+        // 2. Actualizar el Logo (SVG)
         cardLogos.forEach(logo => {
-            logo.textContent = cardBrand;
-            if(cardBrand === 'MASTERCARD') {
-                logo.style.fontSize = logo.classList.contains('small') ? '0.55rem' : '0.8rem';
-            } else {
-                logo.style.fontSize = logo.classList.contains('small') ? '0.7rem' : '1rem';
+            logo.innerHTML = cardLogosSVG[cardBrand];
+            // Ajustamos el tamaño del logo trasero para que no se vea gigante
+            if(logo.classList.contains('small')) {
+                logo.style.transform = 'scale(0.7)';
+                logo.style.transformOrigin = 'right center';
             }
         });
 
-        // Aplicar formato de espaciado
+        // 3. Cambiar el fondo de la tarjeta
+        // Primero removemos todos los temas posibles
+        cardFront.classList.remove('bg-default', 'bg-visa', 'bg-mastercard', 'bg-amex');
+        cardBack.classList.remove('bg-default', 'bg-visa', 'bg-mastercard', 'bg-amex');
+        
+        // Luego añadimos el tema detectado
+        const themeClass = cardBrand === 'DEFAULT' ? 'bg-default' : `bg-${cardBrand.toLowerCase()}`;
+        cardFront.classList.add(themeClass);
+        cardBack.classList.add(themeClass);
+
+        // 4. Aplicar formato de espaciado y longitudes máximas
         let formattedStr = '';
         if (cardBrand === 'AMEX') {
             for (let i = 0; i < val.length; i++) {
@@ -103,7 +132,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
             e.target.maxLength = 17; 
             cardNumberDisplay.textContent = formattedStr || '1234  567890  12345';
-            cvvInput.maxLength = 4; // AMEX usa 4 dígitos de CVV
+            cvvInput.maxLength = 4;
         } else {
             for (let i = 0; i < val.length; i++) {
                 if (i > 0 && i % 4 === 0) { formattedStr += ' '; }
@@ -111,7 +140,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
             e.target.maxLength = 19; 
             cardNumberDisplay.textContent = formattedStr || '1234  5678  9123  4567';
-            cvvInput.maxLength = 3; // Estándar de 3 dígitos
+            cvvInput.maxLength = 3;
         }
         e.target.value = formattedStr;
     });
